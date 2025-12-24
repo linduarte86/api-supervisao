@@ -1,0 +1,27 @@
+# Node modules
+node_modules
+dist
+
+# Logs
+*.log
+logs
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Env files (só copie manualmente se quiser)
+.env
+
+# Outros
+.vscode
+.idea
+*.swp
