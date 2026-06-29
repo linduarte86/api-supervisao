@@ -16,6 +16,7 @@ export class TcpSocketService {
     cmd: Buffer,
     debug: boolean = false,
     waitResponse: boolean = false,
+    expectedLength = 15, // padrão continua sendo 15
   ): Promise<Buffer | null> {
     return new Promise((resolve, reject) => {
       const socket = new net.Socket();
@@ -80,7 +81,7 @@ export class TcpSocketService {
         response = Buffer.concat([response, data]);
 
         // Se já recebeu o tamanho esperado, resolve já
-        if (response.length >= 15) {
+        if (response.length >= expectedLength) {
           safeResolve(response);
         }
       });

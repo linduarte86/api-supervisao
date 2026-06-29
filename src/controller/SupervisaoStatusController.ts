@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { SupervisaoStatusService } from '../services/SupervisaoStatusService';
+import { SupervisaoStatusServiceM3 } from '../services/SupervisaoStatusServiceM3';
 
 class SupervisaoStatusController {
   async handle(req: Request, res: Response) {
@@ -17,17 +18,24 @@ class SupervisaoStatusController {
           return res.json('MODELO 1, AP-SUP02E NÃO DISPONÍVEL');
 
         case 2:
-          const resposta = await SupervisaoStatusService.verificarFalhas(
+          const respostaM2 = await SupervisaoStatusService.verificarFalhas(
             IP,
             PORTA,
           );
           return res.json({
             SUPERVISAO: `MODELO ${MODELO} - AP-SUP04`,
-            RESPOSTA: resposta,
+            RESPOSTA: respostaM2,
           });
 
         case 3:
-          return res.json('MODELO 3, RESERVADO');
+          const respostaM3 = await SupervisaoStatusServiceM3.verificarFalhas(
+            IP,
+            PORTA,
+          );
+          return res.json({
+            SUPERVISAO: `MODELO ${MODELO} - AP-SUP05`,
+            RESPOSTA: respostaM3,
+          });
         default:
           return res
             .status(400)

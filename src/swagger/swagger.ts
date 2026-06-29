@@ -12,11 +12,11 @@ const swaggerUiAny: any = swaggerUi;
 const swaggerDefinition = {
   openapi: '3.0.0',
   info: {
-    title: 'APEL - SUPERVISÃO AP-SUP04',
+    title: 'APEL - SUPERVISÃO AP-SUP04 / AP-SUP05',
     version: '1.0.0',
     description: 'Documentação da API',
   },
-  servers: [{ url: `http://localhost:${port}` }],
+  servers: [{ url: '/' }],
 };
 
 const isDevProd = process.env.MODO_DEV_PROD === 'production';

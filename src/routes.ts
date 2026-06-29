@@ -35,29 +35,56 @@ const router = Router();
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 SUPERVISAO:
- *                   type: string
- *                   example: "MODELO 2 - AP-SUP04"
- *                 RESPOSTA:
- *                   type: object
+ *               oneOf:
+ *                 - type: object
  *                   properties:
- *                     falhasAmplificadores:
- *                       type: array
- *                       items:
- *                         type: string
- *                     falhasLinhas:
- *                       type: array
- *                       items:
- *                         type: string
- *                     statusReserva:
+ *                     SUPERVISAO:
  *                       type: string
- *                     statusGeral:
+ *                       example: "MODELO 2 - AP-SUP04"
+ *                     RESPOSTA:
+ *                       type: object
+ *                       properties:
+ *                         falhasAmplificadores:
+ *                           type: array
+ *                           items:
+ *                             type: string
+ *                         falhasLinhas:
+ *                           type: array
+ *                           items:
+ *                             type: string
+ *                         statusReserva:
+ *                           type: string
+ *                         statusGeral:
+ *                           type: string
+ *                 - type: object
+ *                   properties:
+ *                     SUPERVISAO:
  *                       type: string
+ *                       example: "MODELO 3 - AP-SUP05"
+ *                     RESPOSTA:
+ *                       type: object
+ *                       properties:
+ *                         hex:
+ *                           type: array
+ *                           items:
+ *                             type: string
+ *                         amplificadoresPrincipais:
+ *                           type: array
+ *                           items:
+ *                             type: string
+ *                         amplificadoresReservas:
+ *                           type: array
+ *                           items:
+ *                             type: string
+ *                         linhas:
+ *                           type: array
+ *                           items:
+ *                             type: string
+ *                         statusGeral:
+ *                           type: string
  *             examples:
- *               sem_falhas:
- *                 summary: Sem falhas
+ *               sem_falhas_M2:
+ *                 summary: AP-SUP04, Sem falhas
  *                 value:
  *                   SUPERVISAO: "MODELO 2 - AP-SUP04"
  *                   RESPOSTA:
@@ -81,8 +108,8 @@ const router = Router();
  *                       - "Linha 8: OK"
  *                     statusReserva: "OK"
  *                     statusGeral: "OK"
- *               com_falhas_amplificadores:
- *                 summary: Situações diversas. Falhas de amplificadores, linhas, e amplificadores não configurados
+ *               com_falhas_M2:
+ *                 summary: AP-SUP04, Situações diversas
  *                 value:
  *                   SUPERVISAO: "MODELO 2 - AP-SUP04"
  *                   RESPOSTA:
@@ -103,8 +130,54 @@ const router = Router();
  *                       - "Linha 5: Baixa"
  *                       - "Linha 6: Baixa"
  *                       - "Linha 7: Baixa"
- *                       - "Linha 8: Baixa"
+ *                       - "Linha 8: Aterramento"
  *                     statusReserva: "Falha"
+ *                     statusGeral: "Falha"
+ *               sem_falhas_M3:
+ *                 summary: AP-SUP05, Sem falhas
+ *                 value:
+ *                   SUPERVISAO: "MODELO 3 - AP-SUP05"
+ *                   RESPOSTA:
+ *                     hex:
+ *                       - "bbeeff0b00010000000005"
+ *                     amplificadoresPrincipais:
+ *                       - "Amplificador 1: OK"
+ *                       - "Amplificador 2: OK"
+ *                       - "Amplificador 3: OK"
+ *                       - "Amplificador 4: OK"
+ *                     amplificadoresReservas:
+ *                       - "Amplificador Reserva 1: OK"
+ *                       - "Amplificador Reserva 2: OK"
+ *                       - "Amplificador Reserva 3: OK"
+ *                       - "Amplificador Reserva 4: OK"
+ *                     linhas:
+ *                       - "Linha 1: OK"
+ *                       - "Linha 2: OK"
+ *                       - "Linha 3: OK"
+ *                       - "Linha 4: OK"
+ *                     statusGeral: "OK"
+ *               com_falhas_M3:
+ *                 summary: AP-SUP05, Situações diversas
+ *                 value:
+ *                   SUPERVISAO: "MODELO 3 - AP-SUP05"
+ *                   RESPOSTA:
+ *                     hex:
+ *                       - "bbeeff0b000100c9160105"
+ *                     amplificadoresPrincipais:
+ *                       - "Amplificador 1: OK"
+ *                       - "Amplificador 2: falha"
+ *                       - "Amplificador 3: falha"
+ *                       - "Amplificador 4: OK"
+ *                     amplificadoresReservas:
+ *                       - "Amplificador Reserva 1: falha"
+ *                       - "Amplificador Reserva 2: OK"
+ *                       - "Amplificador Reserva 3: OK"
+ *                       - "Amplificador Reserva 4: OK"
+ *                     linhas:
+ *                       - "Linha 1: Alta"
+ *                       - "Linha 2: Baixa*"
+ *                       - "Linha 3: OK"
+ *                       - "Linha 4: Aterramento"
  *                     statusGeral: "Falha"
  *       400:
  *         description: Bad Request
@@ -151,7 +224,7 @@ router.post('/status-falhas', new SupervisaoStatusController().handle);
  * @swagger
  * /calibra-linhas:
  *   post:
- *     summary: Calibra as linhas para um valor de impedância aceitável (Apenas para o modelo 2).
+ *     summary: Calibra as linhas para um valor de impedância aceitável (Apenas para o modelo 2 e 3).
  *     tags: [Supervisão]
  *     requestBody:
  *       required: true

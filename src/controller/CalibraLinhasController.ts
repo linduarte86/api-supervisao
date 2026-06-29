@@ -11,16 +11,23 @@ class CalibraLinhasController {
         .json({ erro: 'IP, PORTA e MODELO são obrigatórios' });
     }
 
-    if (MODELO !== 2) {
-      return res.status(400).json({ erro: 'MODELO 2 é obrigatório' });
+    if (MODELO == 1 || MODELO > 3) {
+      return res.status(400).json({ erro: 'MODELO 2 AP-SUP04 ou 3 AP-SUP05 é obrigatório' });
     }
 
     try {
-      await CalibraLinhasServices.CalibraLinhas(IP, PORTA);
-      return res
+      await CalibraLinhasServices.CalibraLinhas(IP, PORTA, MODELO);
+      if (MODELO == 2) {
+        return res
         .status(200)
-        .send({ mensagem: 'Linhas calibradas com sucesso!' });
-    } catch (err) {
+        .send({ mensagem: `Comando de calibração enviado para o modelo ${MODELO} AP-SUP04`});
+      }
+       if (MODELO == 3) {
+        return res
+        .status(200)
+        .send({ mensagem: `Comando de calibração enviado para o modelo ${MODELO} AP-SUP05`});
+      }
+    } catch (err) { 
       return res.status(500).send({
         mensagem: 'Erro ao enviar comando para o equipamento',
         erro: (err as Error).message,
