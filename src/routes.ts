@@ -132,7 +132,7 @@ const router = Router();
  *                       - "Linha 7: Baixa"
  *                       - "Linha 8: Aterramento"
  *                     statusReserva: "Falha"
- *                     statusGeral: "Falha"
+ *                     statusGeral: "Existe Falhas"
  *               sem_falhas_M3:
  *                 summary: AP-SUP05, Sem falhas
  *                 value:
@@ -178,7 +178,7 @@ const router = Router();
  *                       - "Linha 2: Baixa*"
  *                       - "Linha 3: OK"
  *                       - "Linha 4: Aterramento"
- *                     statusGeral: "Falha"
+ *                     statusGeral: "Existe Falhas"
  *       400:
  *         description: Bad Request
  *         content:

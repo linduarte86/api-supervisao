@@ -131,7 +131,7 @@ export class SupervisaoStatusServiceM3 {
 
     const statusGeral =
       (buffer[9] & 0x01) === 1
-        ? 'Falha'
+        ? 'Existe Falhas'
         : 'OK';
 
     return {
